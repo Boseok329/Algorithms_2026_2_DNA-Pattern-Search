@@ -145,6 +145,12 @@ The full-match condition also returns **69,969 positions**. Output construction 
 
 For random DNA of length **1,000,000** and pattern length **1,000**, mean peak traced allocation was **0.289 KiB**. Naive stores no preprocessing table, but its result list grows with the number of matches. Allocation figures must therefore be interpreted together with output size.
 
+### Comparison with KMP and Boyer–Moore
+
+Naive requires no pattern preprocessing. KMP and Boyer–Moore use additional memory for preprocessing tables. KMP reuses previous matches, while Boyer–Moore can skip starting positions.
+
+In the [team experiment](TEAM_REPORT.md#4-results-and-interpretation), Boyer–Moore had the lowest mean runtime on random DNA of 4,000,000 bases with 32-base patterns (75.848 ms). On 70,000 repeated A bases with a pattern of 32 A bases, KMP had the lowest mean runtime (3.735 ms). Both Naive and Boyer–Moore rechecked the full pattern at each position and took about 62 ms.
+
 ## 5. Individual contribution
 
 ### Implementation and experimental work
