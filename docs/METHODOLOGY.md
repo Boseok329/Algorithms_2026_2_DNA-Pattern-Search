@@ -20,7 +20,7 @@ See the [code guide](CODE_GUIDE.md) for the original interfaces and the function
 
 The nine `A`-repeat conditions form the core of Experiment 3; the 18 `AC` and `ACGT` conditions supplement them. The full comparison includes all **111 conditions**.
 
-Random DNA generation uses seed `20261103`. The *E. coli* inputs are prefixes of NCBI RefSeq `NC_000913.3`. The frozen definitions, patterns, and expected positions are preserved in [`reference/`](../reference/); provenance and regeneration instructions are in [DATA.md](DATA.md).
+Random DNA generation uses seed `20261103`. The *E. coli* inputs are prefixes of NCBI RefSeq `NC_000913.3`. The frozen definitions, patterns, and expected positions are preserved in [`experiment/reference/`](../experiment/reference/); provenance and regeneration instructions are in [DATA.md](DATA.md).
 
 ## Runtime
 
@@ -50,4 +50,4 @@ Complete overlapping match-position lists are compared with both the stored refe
 
 The November 4 experiment used Windows 11, Python 3.14.6, and an Intel Core Ultra 7 265F with 20 logical processors. Background application load and power-management effects were not fully controlled. The results include the mean, median, and sample standard deviation of five timed calls per combination. They do not establish statistical significance or a universal ranking across hardware, programming languages, or possible DNA inputs.
 
-For the saved measurements, see [RESULTS.md](RESULTS.md) and the [run metadata](../results/20261104/metadata.json).
+For the saved measurements, see [RESULTS.md](RESULTS.md) and the [run metadata](../experiment/results/20261104/metadata.json).

@@ -36,7 +36,7 @@ All three algorithms used the **same input texts, patterns, and correctness chec
 
 The Boyer–Moore implementation uses both shift heuristics. All implementations return the complete list of matches, including overlaps. These implementation choices affect performance on repetitive inputs.
 
-The implementation files are [`naive.py`](originals/naive.py), [`kmp.py`](originals/kmp.py), and [`boyer_moore.py`](originals/boyer_moore.py). The common benchmark uses a separate [`kmp_timed.py`](code/kmp_timed.py) with comparison-counter operations removed for timing and memory measurements. See the [code guide](docs/CODE_GUIDE.md) for the repository's implementation files.
+The implementation files are [`naive.py`](experiment/originals/naive.py), [`kmp.py`](experiment/originals/kmp.py), and [`boyer_moore.py`](experiment/originals/boyer_moore.py). The common benchmark uses a separate [`kmp_timed.py`](experiment/code/kmp_timed.py) with comparison-counter operations removed for timing and memory measurements. See the [code guide](docs/CODE_GUIDE.md) for the repository's implementation files.
 
 ## 3. Experimental design
 
@@ -76,9 +76,9 @@ Figures 1–5 were recreated in English from the archived November 4 CSV measure
 
 ### Experiment 1: DNA length
 
-![Mean runtime by DNA length for random and E. coli DNA](figures/team/experiment1_time.png)
+![Mean runtime by DNA length for random and E. coli DNA](experiment/figures/team/experiment1_time.png)
 
-*Figure 1. Mean runtime with 32-base patterns. Each point averages the means of three pattern conditions for the corresponding source and length. Recreated from the archived [condition summaries](results/20261104/summary.csv).*
+*Figure 1. Mean runtime with 32-base patterns. Each point averages the means of three pattern conditions for the corresponding source and length. Recreated from the archived [condition summaries](experiment/results/20261104/summary.csv).*
 
 At **4,000,000 bases**, the mean runtimes were:
 
@@ -93,7 +93,7 @@ For these inputs and 32-base patterns, reduced search work from skipped alignmen
 
 ### Experiment 2: pattern length
 
-![Mean runtime by pattern length](figures/team/experiment2_time.png)
+![Mean runtime by pattern length](experiment/figures/team/experiment2_time.png)
 
 *Figure 2. Mean runtime across nine pattern lengths, with DNA length fixed at 1,000,000 bases. Each point averages three pattern conditions. Recreated from the archived CSV measurements.*
 
@@ -112,7 +112,7 @@ For E. coli patterns of length 4, **KMP had slightly lower runtime than Boyer–
 
 #### Search-stage character comparisons
 
-![Search-stage character comparisons by pattern length](figures/team/experiment2_comparisons.png)
+![Search-stage character comparisons by pattern length](experiment/figures/team/experiment2_comparisons.png)
 
 *Figure 3. Mean search-stage character comparisons, in millions. Preprocessing comparisons were recorded separately and are excluded here. Recreated from the archived CSV measurements.*
 
@@ -126,7 +126,7 @@ Boyer–Moore's lower comparison count is consistent with its right-to-left sear
 
 #### Peak Python allocation
 
-![Peak traced Python allocation by pattern length](figures/team/experiment2_memory.png)
+![Peak traced Python allocation by pattern length](experiment/figures/team/experiment2_memory.png)
 
 *Figure 4. Mean peak traced Python allocations in KiB, measured separately from timing. Input strings loaded before the call are excluded; result-position lists are included. Recreated from the archived CSV measurements.*
 
@@ -144,7 +144,7 @@ Peak allocation includes both preprocessing structures and returned results. The
 
 ### Experiment 3: repetitive DNA
 
-![Runtime on repetitive A-only DNA under three match conditions](figures/team/experiment3_time.png)
+![Runtime on repetitive A-only DNA under three match conditions](experiment/figures/team/experiment3_time.png)
 
 *Figure 5. Runtime on A-only DNA with 32-base patterns. The panels show a final-character mismatch, a first-character mismatch, and repeated full matches. The wider experiment also includes AC and ACGT repeats. Recreated from the archived CSV measurements.*
 
@@ -194,34 +194,33 @@ This team report and the individual Naive portfolio use the same saved benchmark
 .
 ├── README.md                    # Naive implementation and individual contribution
 ├── TEAM_REPORT.md               # Team comparison and benchmark instructions
-├── originals/                   # Naive, KMP, and Boyer–Moore implementations
-├── code/                        # Common runner and measurement helpers
-├── inputs/                      # Frozen DNA and pattern inputs
-├── reference/                   # Case definitions and expected match positions
-├── data/                        # E. coli sequence and provenance
-├── docs/                        # Data and measurement documentation
-├── figures/team/                # English figures recreated from archived CSVs
-└── results/20261104/
-    ├── conditions.csv           # 111 input conditions
-    ├── runs.csv                 # 1,665 timed runs
-    ├── summary.csv              # 333 algorithm–condition summaries
-    └── charts/                  # Original archived figures
+├── docs/                        # Methodology, sources and code guide
+└── experiment/
+    ├── originals/               # Naive, KMP and Boyer–Moore
+    ├── code/                    # Benchmark and verification scripts
+    ├── examples/                # Naive demonstration
+    ├── data/                    # E. coli sequence and metadata
+    ├── dataset_tools/           # Input generation
+    ├── inputs/                  # DNA texts and patterns
+    ├── reference/               # Test cases and expected positions
+    ├── results/20261104/        # Conditions, runs and summary statistics
+    └── figures/                 # Individual and team plots
 ```
 
-The recorded data consist of [condition summaries](results/20261104/summary.csv), [individual timed runs](results/20261104/runs.csv), and [experiment definitions](results/20261104/conditions.csv). Measurement scope is documented in the [measurement guide](docs/METHODOLOGY.md).
+The recorded data consist of [condition summaries](experiment/results/20261104/summary.csv), [individual timed runs](experiment/results/20261104/runs.csv), and [experiment definitions](experiment/results/20261104/conditions.csv). Measurement scope is documented in the [measurement guide](docs/METHODOLOGY.md).
 
 ### Requirements
 
 **Python 3.10 or later** is required. The search implementations, common benchmark, and result verifier use only Python standard-library modules. No additional packages are required for the commands below. The archived measurements were collected with Python 3.14.6; the minimum version required to run the code is separate from that measured environment.
 
-Reproduction requires the included `originals/`, `inputs/`, `reference/`, and `reference/snapshot_manifest.json` files. The original algorithm files use different function signatures and standalone entry points, so the common runner provides the interface for comparing all three implementations.
+Reproduction requires the included `experiment/originals/`, `experiment/inputs/`, `experiment/reference/`, and `experiment/reference/snapshot_manifest.json` files. The original algorithm files use different function signatures and standalone entry points, so the common runner provides the interface for comparing all three implementations.
 
 Run the following commands from the repository root. Use `python3` instead of `python` if that is the Python 3 command on the local system. The `-X utf8` option enables UTF-8 text handling. Validation uses assertions, so the commands should be run without `-O` or `-OO`.
 
 ### Validate all input conditions
 
 ```bash
-python -B -X utf8 code/run_benchmark.py --validate-only
+python -B -X utf8 experiment/code/run_benchmark.py --validate-only
 ```
 
 This command verifies the preserved file hashes, all 111 input conditions, reference match positions, and the outputs of both the timed and instrumented implementations. It does not collect new timing measurements.
@@ -229,18 +228,18 @@ This command verifies the preserved file hashes, all 111 input conditions, refer
 ### Verify the archived measurements
 
 ```bash
-python -B -X utf8 code/verify_results.py results/20261104
+python -B -X utf8 experiment/code/verify_results.py experiment/results/20261104
 ```
 
-The verifier checks the 333 algorithm–condition summaries and 1,665 timed runs. It recomputes summary statistics from the recorded runtimes and checks measurement order, match counts, position hashes, and source integrity. The command updates `results/20261104/verification.json`; it does not change the CSV measurements or perform a new benchmark. The recorded CSV files can also be inspected directly through the links above.
+The verifier checks the 333 algorithm–condition summaries and 1,665 timed runs. It recomputes summary statistics from the recorded runtimes and checks measurement order, match counts, position hashes, and source integrity. The command updates `experiment/results/20261104/verification.json`; it does not change the CSV measurements or perform a new benchmark. The recorded CSV files can also be inspected directly through the links above.
 
 ### Run a new benchmark
 
 ```bash
-python -B -X utf8 code/run_benchmark.py --repeats 5
+python -B -X utf8 experiment/code/run_benchmark.py --repeats 5
 ```
 
-New results are written to a timestamped directory under `results/`, and the directory path is printed when the run completes. The archived `results/20261104/` measurements remain separate. The same result-verification command can be applied to a new run by replacing `results/20261104` with its printed directory path.
+New results are written to a timestamped directory under `experiment/results/`, and the directory path is printed when the run completes. The archived `experiment/results/20261104/` measurements remain separate. The same result-verification command can be applied to a new run by replacing `experiment/results/20261104` with its printed directory path.
 
 Runtimes may differ from the November 4 results because of the machine, Python version, and background load. The source of the genome and its preparation are documented in [the data guide](docs/DATA.md).
 
@@ -265,4 +264,4 @@ Each member contributed the explanation, script, and recording for their assigne
 3. Python Software Foundation. [`tracemalloc` — Trace memory allocations](https://docs.python.org/3.14/library/tracemalloc.html). *Python 3.14 documentation.*
 4. NCBI RefSeq. [Escherichia coli str. K-12 substr. MG1655, complete genome — NC_000913.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3).
 
-**Experimental source:** D1 team benchmark, November 4, 2026. The tables and figures use the saved [raw measurements](results/20261104/runs.csv), [aggregated metrics](results/20261104/summary.csv), and [condition definitions](results/20261104/conditions.csv).
+**Experimental source:** D1 team benchmark, November 4, 2026. The tables and figures use the saved [raw measurements](experiment/results/20261104/runs.csv), [aggregated metrics](experiment/results/20261104/summary.csv), and [condition definitions](experiment/results/20261104/conditions.csv).

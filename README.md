@@ -5,7 +5,7 @@ Implementation, experimental analysis, and presentation video editing
 
 This report documents the Naive algorithm used to find every exact occurrence of a DNA pattern, including overlapping matches. It covers the implementation, its measured behavior on random, genomic, and repetitive inputs, and the author's work on the experiment and presentation video.
 
-[Team report](TEAM_REPORT.md) · [Source code](originals/naive.py) · [Code guide and timeline](docs/CODE_GUIDE.md) · [Presentation video](https://drive.google.com/file/d/1c0qqhO_-0Qnu68kz-zjAbLAVQG3z4FV9/view?usp=sharing)
+[Team report](TEAM_REPORT.md) · [Source code](experiment/originals/naive.py) · [Code guide and timeline](docs/CODE_GUIDE.md) · [Presentation video](https://drive.google.com/file/d/1c0qqhO_-0Qnu68kz-zjAbLAVQG3z4FV9/view?usp=sharing)
 
 ## 1. Problem definition
 
@@ -28,7 +28,7 @@ The genomic input is NCBI RefSeq **NC_000913.3**, *Escherichia coli* K-12 MG1655
 
 The implementation checks every valid alignment from `0` through `n-m`. Characters are compared from left to right. A mismatch ends the current comparison, and a complete match adds the starting position to the result list.
 
-The following loop is taken from [`originals/naive.py`](originals/naive.py):
+The following loop is taken from [`experiment/originals/naive.py`](experiment/originals/naive.py):
 
 ```python
 for start in range(len(text) - m + 1):
@@ -111,7 +111,7 @@ Naive has no pattern-preprocessing stage. Memory values represent newly traced P
 
 ### DNA length
 
-![Naive runtime by DNA length](figures/naive/naive_dna_length.png)
+![Naive runtime by DNA length](experiment/figures/naive/naive_dna_length.png)
 
 *Each point averages three pattern-condition means; each condition mean is based on five timed runs. Pattern length is fixed at 32.*
 
@@ -119,7 +119,7 @@ At **4,000,000 bases**, mean runtime was **189.649 ms** for random DNA and **187
 
 ### Pattern length
 
-![Naive runtime by pattern length](figures/naive/naive_pattern_length.png)
+![Naive runtime by pattern length](experiment/figures/naive/naive_pattern_length.png)
 
 *DNA length is fixed at 1,000,000. Each point averages three pattern-condition means.*
 
@@ -127,7 +127,7 @@ For random DNA, increasing pattern length from **4 to 1,000** changed mean runti
 
 ### Repetitive input and mismatch position
 
-![Naive runtime on A-only repetitive inputs](figures/naive/naive_repeat_conditions.png)
+![Naive runtime on A-only repetitive inputs](experiment/figures/naive/naive_repeat_conditions.png)
 
 For **70,000 repeated A bases** and a **32-base pattern**:
 
@@ -181,13 +181,13 @@ Python **3.10 or later** is required. The search functions and example use only 
 From the repository root:
 
 ```sh
-python -B examples/naive_demo.py
+python -B experiment/examples/naive_demo.py
 ```
 
 The example prints match positions and comparison counts for overlapping and repetitive inputs. A direct call is also available:
 
 ```sh
-python -c "from originals.naive import search; print(search('ACAC', 'ACACACGT'))"
+python -c "from experiment.originals.naive import search; print(search('ACAC', 'ACACACGT'))"
 ```
 
 Expected output: `[0, 2]`.
@@ -198,5 +198,5 @@ The [team report](TEAM_REPORT.md#6-implementation-and-reproducibility) provides 
 
 - **Genomic input:** [NCBI RefSeq NC_000913.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3), *Escherichia coli* K-12 MG1655. See [data provenance](docs/DATA.md).
 - **Memory measurement:** Python documentation for [`tracemalloc`](https://docs.python.org/3.14/library/tracemalloc.html).
-- **Measurements:** [Summary data](results/20261104/summary.csv), [individual runs](results/20261104/runs.csv), and [condition definitions](results/20261104/conditions.csv), recorded on November 4, 2026. The figures above filter the saved data to Naive; their source is [the plotting script](code/plot_figures.py).
+- **Measurements:** [Summary data](experiment/results/20261104/summary.csv), [individual runs](experiment/results/20261104/runs.csv), and [condition definitions](experiment/results/20261104/conditions.csv), recorded on November 4, 2026. The figures above filter the saved data to Naive; their source is [the plotting script](experiment/code/plot_figures.py).
 - **AI assistance:** OpenAI Codex assisted with data preparation, benchmark tooling, verification, figure generation, and report and repository documentation. 

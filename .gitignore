@@ -14,8 +14,10 @@ build/
 dist/
 *.egg-info/
 # Keep the archived experiment; ignore future local measurements by default.
-results/*/
-!results/20261104/
-!results/20261104/**
+experiment/results/*/
+!experiment/results/20261104/
+!experiment/results/20261104/**
 # Temporary regenerated datasets.
 reproduction/
+experiment/results/20261104/charts/
+experiment/results/20261104/result.html
