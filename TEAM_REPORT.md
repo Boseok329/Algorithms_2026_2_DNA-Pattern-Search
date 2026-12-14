@@ -246,12 +246,12 @@ Runtimes may differ from the November 4 results because of the machine, Python v
 
 ## 7. Team and contributions
 
-The table summarizes the main responsibilities. Discussion and review were shared team activities. Detailed Naive implementation and individual work are documented in the linked README. Seokjin Lee's link leads to his GitHub profile; his project repository and Seonha Baek's link have not yet been provided.
+The table summarizes the main responsibilities. Discussion and review were shared team activities. Detailed Naive implementation and individual work are documented in the linked README. The table links to Seonha Baek's KMP repository and Seokjin Lee's GitHub profile.
 
 | Contributor | Individual work / GitHub | Main responsibility |
 |:--|:--|:--|
 | Boseok Kim (김보석) | [Naive implementation and individual contribution](README.md) | Naive implementation; shared data and benchmark; presentation and video editing. |
-| Seonha Baek (백선하) | Not provided | KMP implementation; correctness testing and result analysis. |
+| Seonha Baek (백선하) | [KMP implementation](https://github.com/sw0311100-a11y/kmp-algorithm) | KMP implementation; correctness testing and result analysis. |
 | Seokjin Lee (이석진) | [GitHub profile · GaNakDa](https://github.com/GaNakDa) | Boyer–Moore implementation; shift and overlap checks and runtime analysis. |
 
 Each member contributed the explanation, script, and recording for their assigned presentation sections.
