@@ -1,11 +1,13 @@
 # Naive DNA Pattern Search
 
+[Presentation slides (PDF)](Presentation.pdf) · [Presentation video](https://drive.google.com/file/d/1c0qqhO_-0Qnu68kz-zjAbLAVQG3z4FV9/view?usp=sharing)
+
 **Boseok Kim · Algorithms Team D1**<br>
 Implementation, experimental analysis, and presentation video editing
 
 This report documents the Naive algorithm used to find every exact occurrence of a DNA pattern, including overlapping matches. It covers the implementation, its measured behavior on random, genomic, and repetitive inputs, and the author's work on the experiment and presentation video.
 
-[Team report](TEAM_REPORT.md) · [Source code](experiment/originals/naive.py) · [Code guide and timeline](docs/CODE_GUIDE.md) · [Presentation video](https://drive.google.com/file/d/1c0qqhO_-0Qnu68kz-zjAbLAVQG3z4FV9/view?usp=sharing)
+[Team report](TEAM_REPORT.md) · [Source code](experiment/originals/naive.py) · [Code guide and timeline](docs/CODE_GUIDE.md)
 
 ## 1. Problem definition
 
